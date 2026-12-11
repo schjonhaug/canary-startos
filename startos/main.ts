@@ -109,6 +109,9 @@ export const main = sdk.setupMain(async ({ effects }) => {
         command: sdk.useEntrypoint(),
         env: {
           API_URL: `http://localhost:${serverPort}`,
+          // The StartOS HTTPS proxy replaces X-Forwarded-For with the client
+          // address; pass it to the server's login rate limiter.
+          CANARY_FORWARD_CLIENT_IP: 'true',
         },
       },
       ready: {

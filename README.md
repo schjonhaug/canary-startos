@@ -234,6 +234,7 @@ startos_managed_env_vars:
   - CANARY_NTFY_TOKEN # only after Provision Publisher succeeds
   - CANARY_NTFY_TOPIC # only after Provision Publisher succeeds
   - API_URL # front end only
+  - CANARY_FORWARD_CLIENT_IP # front end only; forwards X-Forwarded-For
 dependencies:
   - fulcrum # required only when selected; kind: running
   - electrs # required only when selected; kind: running
