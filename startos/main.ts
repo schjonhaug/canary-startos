@@ -74,6 +74,9 @@ export const main = sdk.setupMain(async ({ effects }) => {
           CANARY_MODE: 'self-hosted',
           CANARY_SELF_HOSTED_ADMIN_PASSWORD: store.adminPassword,
           CANARY_SYNC_INTERVAL: '60',
+          // The web daemon proxies every API call from localhost, so login
+          // rate limiting keys on the client in X-Forwarded-For instead.
+          CANARY_TRUSTED_PROXY_IPS: '127.0.0.1,::1',
           JWT_SECRET: store.jwtSecret,
           ...frontendOriginEnv,
           ...localExplorerEnv,

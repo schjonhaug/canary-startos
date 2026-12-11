@@ -223,6 +223,7 @@ startos_managed_env_vars:
   - CANARY_MODE
   - CANARY_SELF_HOSTED_ADMIN_PASSWORD
   - CANARY_SYNC_INTERVAL
+  - CANARY_TRUSTED_PROXY_IPS # the web daemon on localhost; StartOS sets X-Forwarded-For
   - JWT_SECRET
   - FRONTEND_URL
   - FRONTEND_URLS
